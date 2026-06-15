@@ -1,0 +1,720 @@
+/* ==========================================================================
+   1. VARIÁVEIS DE IDENTIDADE (ENEL)
+   ========================================================================== */
+:root {
+    --enel-green: #00a859;
+    --enel-yellow: #ffcc00;
+    --enel-blue: #003399;
+    --text-dark: #1e293b; 
+    --text-light: #64748b;
+    --bg-light: #f8fafc;
+    --white: #ffffff;
+    --danger: #ef4444; 
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   2. ESTILOS GERAIS E RESET
+   ========================================================================== */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-light);
+    margin: 0;
+    color: var(--text-dark);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   3. CABEÇALHO (HEADER)
+   ========================================================================== */
+.main-header {
+    background-color: var(--white);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.header-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    border-bottom: 4px solid var(--enel-yellow);
+}
+
+.brand-logo { height: 48px; width: auto; }
+
+.project-title {
+    font-weight: 800; font-size: 1.25rem;
+    color: var(--enel-blue); text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   4. SEÇÃO DE FILTROS E CONTROLES
+   ========================================================================== */
+.header-content { padding: 25px 20px; display: flex; justify-content: center; }
+
+.filter-container {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    justify-content: center; align-items: flex-end;
+}
+
+.filter-group { display: flex; flex-direction: column; gap: 8px; }
+
+.filter-group label { font-weight: 700; color: var(--enel-blue); font-size: 0.85rem; }
+
+.filter-group input, 
+.filter-group select {
+    padding: 10px 14px; border: 1px solid #e2e8f0; 
+    border-radius: 8px; font-size: 0.95rem; color: var(--text-dark);
+    background-color: #fcfdfe; transition: var(--transition-smooth);
+}
+
+.filter-group input:focus, .filter-group select:focus {
+    border-color: var(--enel-blue);
+    box-shadow: 0 0 0 3px rgba(0, 51, 153, 0.1);
+    outline: none;
+}
+
+/* --- Toggle de Atraso (Switch) --- */
+.atraso-toggle-group { align-items: center; justify-content: center; }
+.filter-group.atraso-toggle-group label { color: var(--danger); font-weight: 800; }
+
+.switch { position: relative; display: inline-block; width: 48px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1; transition: .4s; border-radius: 34px;
+}
+.slider:before {
+    position: absolute; content: ""; height: 18px; width: 18px;
+    left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;
+}
+input:checked + .slider { background-color: var(--danger); }
+input:checked + .slider:before { transform: translateX(24px); }
+
+/* ==========================================================================
+   5. DASHBOARD KPI (ESTATÍSTICAS) - VISUAL EXECUTIVO
+   ========================================================================== */
+.header-status-bar {
+    background-color: #ffffff;
+    padding: 25px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.kpi-container {
+    display: flex; justify-content: center; align-items: stretch; 
+    align-items: center;
+    gap: 20px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; padding: 0 20px;
+}
+
+.kpi-card {
+    height: fit-content;
+    background: var(--white); padding: 16px 20px; border-radius: 12px;
+    display: flex; align-items: center; gap: 15px; flex: 1; min-width: 190px;
+    box-shadow: var(--card-shadow);
+    border-top: 4px solid #cbd5e1; 
+    border-bottom: none;
+    transition: var(--transition-smooth);
+}
+
+.kpi-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+
+.kpi-card.success { border-top-color: var(--enel-green); }
+.kpi-card.impediment { border-top-color: #f59e0b; }
+.kpi-card.delayed { border-top-color: var(--danger); }
+
+/* --- Refinamento do Gráfico de Rosca --- */
+.chart-box { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 120px; }
+.donut-chart {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: conic-gradient(var(--enel-green) 0%, #f1f5f9 0%);
+    display: flex; align-items: center; justify-content: center; position: relative;
+    border: 3px solid #f1f5f9;
+}
+.donut-chart::before { content: ""; position: absolute; width: 56px; height: 56px; background: #ffffff; border-radius: 50%; }
+#successPercentage { position: relative; font-weight: 800; color: var(--enel-blue); font-size: 1.1rem; z-index: 1; }
+
+.kpi-label {
+    font-size: 0.75rem; font-weight: 700;
+    color: var(--text-light); text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 2px;
+}
+
+.kpi-value {
+    font-size: 2rem; font-weight: 800;
+    color: var(--enel-blue); line-height: 1; display: block;
+}
+
+/* ==========================================================================
+   6. GRID E CABEÇALHO (FORMATAÇÃO DE TÍTULOS E PROTEÇÃO)
+   ========================================================================== */
+#obras-container {
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px; 
+    max-width: 1500px; 
+    margin: 30px auto 50px; 
+    padding: 0 20px;
+    align-items: stretch; /* REGRA NOVA: Força todos os cartões da linha a esticarem juntos */
+}
+
+.obra-card {
+    background: var(--white); 
+    border-radius: 12px; 
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    transition: var(--transition-smooth); 
+    border: 1px solid #f1f5f9;
+    /* REGRAS NOVAS: Transforma o cartão numa caixa flexível com 100% de altura */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.obra-card:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 12px 24px -8px rgba(0, 51, 153, 0.15); 
+}
+
+/* Indicador de que a área é clicável */
+.obra-card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 20px; gap: 20px; cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.obra-card-header:hover {
+    background-color: rgba(0,0,0,0.01); /* Leve feedback visual ao passar o mouse */
+}
+
+.header-info {
+    flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; 
+}
+
+.title-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 2px;
+}
+
+.ot-title {
+    color: var(--enel-blue); font-weight: 900; font-size: 1.15rem;
+    letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;
+}
+
+.date-badge-yellow {
+    background-color: var(--enel-yellow); color: var(--enel-blue);
+    padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.date-tag-gray {
+    background-color: #f1f5f9; /* Cinza claro para não poluir o painel */
+    color: var(--text-light);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #e2e8f0;
+}
+
+.sgd-info-tag {
+    background-color: #92ebb294; padding: 3px 8px; border-radius: 4px;
+    font-size: 0.75rem; font-weight: 700; color:#161717f0;
+}
+
+.address-row { display: flex; align-items: center; width: 100%; gap: 6px; }
+
+.city-subtitle {
+    color: var(--text-light); font-size: 0.85rem; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%;
+}
+
+/* Fundos Intensos para Status */
+.obra-card.concluida { background-color: #dcfce7 !important; border-left: 10px solid var(--enel-green) !important; }
+.obra-card.impedimento { background-color: #fee2e2 !important; border-left: 10px solid var(--danger) !important; }
+
+/* Bordas de Prazo */
+.obra-card.prazo-fora:not(.concluida):not(.impedimento) { border-left: 8px solid var(--danger); }
+.obra-card.prazo-dentro:not(.concluida):not(.impedimento) { border-left: 8px solid var(--enel-green); }
+
+/* Badges de Status Sólidas */
+.status-pill {
+    display: inline-block; padding: 4px 12px; border-radius: 6px;
+    font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+    color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-top: 8px; align-self: flex-start;
+}
+.pill-concluida { background: var(--enel-green); }
+.pill-impedimento { background: var(--danger); }
+
+/* ==========================================================================
+   7. CONTEÚDO EXPANDIDO (ESTRUTURA TÉCNICA + FIX DO FECHAMENTO)
+   ========================================================================== */
+
+/* Começa escondido */
+.obra-card-content { 
+    max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+    background-color: transparent; 
+}
+
+/* Expande apenas ao receber a classe */
+.obra-card.expanded .obra-card-content { 
+    max-height: 1500px; border-top: 1px solid rgba(0,0,0,0.05); padding-bottom: 20px;
+}
+
+.card-body-grid {
+    padding: 20px; display: grid; gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+}
+
+.info-group {
+    background-color: #ffffff; padding: 16px; border-radius: 10px;
+    border: 1px solid #eef2f6; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.group-title {
+    font-size: 0.8rem; font-weight: 900; color: var(--enel-blue); text-transform: uppercase;
+    margin-bottom: 12px; border-bottom: 2px solid var(--enel-yellow); padding-bottom: 5px;
+    display: flex; align-items: center; gap: 8px;
+}
+
+.info-line {
+    display: flex; justify-content: space-between; padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9; font-size: 0.85rem;
+}
+
+.info-line:last-child { border-bottom: none; }
+.info-label { color: var(--text-light); font-weight: 500; }
+.info-value { color: var(--text-dark); font-weight: 800; text-align: right; }
+
+/* Mobile: Volta para 1 coluna */
+@media (max-width: 480px) {
+    .card-body-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   8. BOTÃO EXECUTIVO E MODAL GLASS
+   ========================================================================== */
+.details-button {
+    background-color: var(--enel-blue); color: white; padding: 10px 20px;
+    border-radius: 8px; font-weight: 800; font-size: 0.85rem; border: none;
+    flex-shrink: 0; white-space: nowrap; box-shadow: 0 4px 10px rgba(0, 51, 153, 0.2);
+    cursor: pointer; transition: var(--transition-smooth);
+    width: 100%; /* Força o botão a preencher a coluna */
+    box-sizing: border-box;
+}
+
+.details-button:hover { background-color: #002673; transform: translateY(-1px); }
+
+/* Ajuste para quando o botão for a classe 'disabled' injetada pelo script */
+.details-button.disabled {
+    background-color: #cbd5e1 !important; 
+    color: #64748b !important;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.modal-backdrop { 
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    justify-content: center; align-items: center; z-index: 1000; 
+}
+.modal-content { 
+    background: rgba(255, 255, 255, 0.95); padding: 32px; border-radius: 20px; width: 90%; max-width: 420px; 
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.action-button { display: block; width: 100%; padding: 14px; margin-bottom: 10px; border-radius: 8px; border: none; color: white; font-weight: 800; text-align: center; text-decoration: none; user-select: none; }
+.btn-google-maps { background: var(--enel-blue); }
+
+/* ==========================================================================
+   9. AJUSTES PARA DISPOSITIVOS MÓVEIS
+   ========================================================================== */
+@media (max-width: 768px) {
+    .kpi-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .kpi-card { min-width: unset; width: 100%; box-sizing: border-box; }
+    .chart-box, .date-badge { grid-column: span 2; width: 100%; }
+    
+    #obras-container { grid-template-columns: 1fr; padding: 10px; }
+    .obra-card-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .details-button { width: 100%; margin-top: 5px; }
+}
+
+/* ==========================================================================
+   10. RODAPÉ
+   ========================================================================== */
+.site-footer { text-align: center; padding: 25px; background: white; border-top: 1px solid #f1f5f9; color: var(--text-light); font-size: 0.75rem; }
+
+
+/* Estilo das Abas de Navegação */
+.dashboard-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: #ffffff;
+    padding: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.nav-btn {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+}
+
+.nav-btn.active {
+    background: var(--enel-blue);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   CONTROLE DE PÁGINAS (ABAS)
+   ========================================================================== */
+.page-section {
+    display: none; /* Esconde todas as páginas por padrão */
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.page-section.active {
+    display: block; /* Mostra apenas a página ativa */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   RANKING DE PERDAS (BARRAS HORIZONTAIS)
+   ========================================================================== */
+.perda-item {
+    margin-bottom: 20px;
+}
+
+.perda-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 8px;
+}
+
+.perda-motivo {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.perda-valor {
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--danger); /* Cor vermelha para impacto */
+}
+
+.perda-bar-bg {
+    width: 100%;
+    height: 12px;
+    background-color: #f1f5f9; /* Fundo da barra cinza claro */
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.perda-bar-fill {
+    height: 100%;
+    background-color: var(--danger); /* Preenchimento vermelho */
+    border-radius: 6px;
+    transition: width 1s ease-out; /* Animação suave ao carregar */
+}
+
+/* ==========================================================================
+   LISTA EXPANSÍVEL DE PERDAS (Efeito Sanfona)
+   ========================================================================== */
+.perda-item {
+    margin-bottom: 20px;
+    cursor: pointer; /* Mostra a mãozinha de clique */
+    transition: var(--transition-smooth);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.perda-item:hover {
+    background-color: #e3e4e6; /* Dá um destaque leve ao passar o rato */
+}
+
+/* A setinha ao lado do nome */
+.perda-chevron {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+/* Quando o item estiver aberto (expanded), a seta gira para baixo */
+.perda-item.expanded .perda-chevron {
+    transform: rotate(90deg);
+}
+
+/* A caixa que guarda a lista de OTs (Agora com Rolagem) */
+.perda-detalhes-lista {
+    display: none; /* Escondida por padrão */
+    margin-top: 15px;
+    padding-left: 10px;
+    padding-right: 5px; /* Espaço para a barra de rolagem não colar no texto */
+    border-left: 3px solid #e2e8f0;
+    
+    /* LIMITADORES DE ALTURA E ROLAGEM */
+    max-height: 320px; /* Limita a altura (mostra aprox. 3 cartões por vez) */
+    overflow-y: auto;  /* Cria a barra de rolagem vertical se passar do limite */
+}
+
+/* Quando o item estiver aberto, a caixa aparece */
+.perda-item.expanded .perda-detalhes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: fadeIn 0.3s ease;
+}
+
+/* ==========================================================================
+   ESTILIZAÇÃO DA BARRA DE ROLAGEM (Scrollbar fininha)
+   ========================================================================== */
+.perda-detalhes-lista::-webkit-scrollbar {
+    width: 6px; /* Largura da barra */
+}
+
+.perda-detalhes-lista::-webkit-scrollbar-track {
+    background: #f1f5f9; /* Cor do fundo do trilho */
+    border-radius: 4px;
+}
+
+.perda-detalhes-lista::-webkit-scrollbar-thumb {
+    background: #cbd5e1; /* Cor da barrinha que se move */
+    border-radius: 4px;
+}
+
+.perda-detalhes-lista::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; /* Fica mais escura quando passa o mouse */
+}
+/* Visual de cada linha da OT perdida */
+.perda-detalhe-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 10px 15px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detalhe-ot {
+    font-weight: 800;
+    color: var(--enel-blue);
+    font-size: 0.85rem;
+}
+
+.detalhe-local {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Caixa de texto original dos motivos da equipe de campo */
+.detalhe-motivo-original {
+    background-color: #f8fafc;
+    border-left: 3px solid var(--enel-yellow); /* Um detalhe amarelo para chamar atenção */
+    padding: 8px 10px;
+    margin-top: 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--text-dark);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   BARRA DE ROLAGEM PARA OS CARTÕES DE OBRAS (VISÃO GERAL)
+   ========================================================================== */
+
+/* Quando o cartão é expandido, ele terá um limite de altura e rolagem */
+.obra-card.expanded .obra-card-content {
+    max-height: 350px; /* Altura máxima do conteúdo antes de rolar */
+    overflow-y: auto;  /* Habilita a rolagem vertical */
+    padding-right: 8px; /* Dá um pequeno respiro para a barra não colar no texto */
+}
+
+/* Deixa a barra de rolagem fininha e com as cores do Enel */
+.obra-card-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.obra-card-content::-webkit-scrollbar-track {
+    background: #f1f5f9; 
+    border-radius: 4px;
+}
+
+.obra-card-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1; 
+    border-radius: 4px;
+}
+
+.obra-card-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; 
+}
+
+/* Garante que a borda lateral obedece estritamente ao PRAZO */
+.obra-card.prazo-fora { border-left: 10px solid var(--danger) !important; }
+.obra-card.prazo-dentro { border-left: 10px solid var(--enel-green) !important; }
+
+/* O status muda apenas a cor de fundo do cartão */
+.obra-card.concluida { background-color: #dcfce7; }
+.obra-card.impedimento { background-color: #fee2e2; } /* Fundo vermelho bem clarinho */
+
+/* ==========================================================================
+   TABELA DINÂMICA (ABA RELATÓRIOS)
+   ========================================================================== */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    /* Limita a altura da tabela e cria rolagem interna! */
+    max-height: 65vh; 
+    overflow-y: auto;
+}
+
+.tabela-relatorio {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.85rem;
+}
+
+/* Cabeçalho Fixo (Sticky) */
+.tabela-relatorio thead th {
+    background-color: var(--enel-blue);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Linhas da Tabela */
+.tabela-relatorio tbody td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.tabela-relatorio tbody tr:hover {
+    background-color: #f1f5f9; /* Destaque leve ao passar o mouse */
+}
+
+/* Cores de Status dentro da Tabela */
+.td-status-concluida { color: var(--enel-green) !important; font-weight: 800; }
+.td-status-impedida { color: var(--danger) !important; font-weight: 800; }
+
+/* ==========================================================================
+   BOTÃO EXPORTAR EXCEL
+   ========================================================================== */
+.btn-export {
+    background-color: #107c41; /* Verde oficial do Excel */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-export:hover {
+    background-color: #0c5e31;
+}
+
+/* Estilo específico para o botão do Word */
+        .btn-word {
+            background-color: #2b579a !important; /* Azul original */
+            color: white !important;
+        }
+        
+        /* Efeito de escurecer ao passar o mouse */
+        .btn-word:hover {
+            background-color: #1c3a66 !important; /* Azul mais escuro */
+            cursor: pointer;
+        }
+
+        /* =========================================
+   CONFIGURAÇÕES DO RELATÓRIO DE IMPRESSÃO
+   ========================================= */
+@media print {
+    /* 1. Esconde o botão de imprimir no papel (ninguém quer imprimir o botão) */
+    #btn-imprimir {
+        display: none !important;
+    }
+
+    /* 2. Força a impressora a manter as cores dos selos de prioridade e datas */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* 3. Evita que um cartão seja cortado ao meio na troca de página (metade numa folha, metade na outra) */
+    .obra-card-header, .obra-card-content {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* 4. Ajusta a cor de fundo do site para branco puro para não gastar tinta */
+    body {
+        background-color: #FFFFFF !important;
+    }
+}
+
+/* Estilo do título de cada dia */
+.day-header {
+    color: #002B5C;
+    border-bottom: 3px solid #FFC900; /* Linha com o amarelo da Enel */
+    padding-bottom: 8px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* O bloco que guarda as obras de um dia específico */
+.day-section {
+    margin-bottom: 50px;
+}
+
+/* Regra Mágica para a Impressora */
+@media print {
+    .day-section {
+        /* Força cada dia a começar numa folha de papel nova! */
+        page-break-before: always;
+        break-before: page;
+    }
+    /* ... mas não quebra a página no primeiro dia para não deixar a primeira folha em branco */
+    .day-section:first-child {
+        page-break-before: auto;
+        break-before: auto;
+    }
+}
